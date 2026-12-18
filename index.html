@@ -1,24 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sgmind</title>
+<title>sgmind – Apps · تطبيقات</title>
+<meta name="description" content="sgmind: Ronda Mind, Domino Mind, MyWaves. Memory games for classic card and domino games, and an offline silent disco.">
+<meta property="og:title" content="sgmind – Apps">
+<meta property="og:description" content="Ronda Mind · Domino Mind · MyWaves">
+<meta property="og:image" content="https://sgmind.github.io/domino-mind/privacy/feature_en.jpg">
+<meta property="og:url" content="https://sgmind.github.io/">
 <style>
-body{margin:0;font-family:system-ui,'Segoe UI',sans-serif;background:#060f17;color:#e9e2cc;min-height:100vh;display:flex;align-items:center;justify-content:center}
-main{max-width:560px;padding:32px;text-align:center}
-h1{color:#D4AF37;letter-spacing:3px;margin:0 0 8px}
-a{display:block;margin:14px auto;padding:14px 20px;border:1.5px solid rgba(212,175,55,.6);border-radius:14px;color:#fff;text-decoration:none;max-width:360px}
-a small{display:block;color:#9fb3c2}
+:root{--bg:#060f17;--card:#0d1b2a;--gold:#D4AF37;--ink:#e9e2cc;--mute:#9fb3c2}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{text-align:center;padding:40px 20px 10px}
+h1{color:var(--gold);letter-spacing:4px;margin:0;font-size:34px}
+.tag{color:var(--mute);margin:6px 0 0}
+nav.lang{display:flex;gap:6px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
+nav.lang button{background:none;border:1px solid rgba(212,175,55,.45);color:var(--ink);border-radius:20px;padding:5px 14px;cursor:pointer;font:inherit;font-size:14px}
+nav.lang button.on{background:var(--gold);color:#060f17;border-color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:24px 18px 10px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.app{background:var(--card);border:1px solid rgba(212,175,55,.25);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.app img{width:100%;aspect-ratio:1024/500;object-fit:cover;display:block;background:#000}
+.banner{aspect-ratio:1024/500;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;letter-spacing:1px;background:radial-gradient(circle at 30% 30%,#2bb673,#0f5c45 70%)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.app h2{margin:0;font-size:21px;color:#fff}
+.app p{margin:0;color:var(--mute);flex:1}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns a,.btns span{display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px}
+.play{background:var(--gold);color:#060f17}
+.soon{background:rgba(255,255,255,.08);color:var(--mute);font-weight:600!important}
+.priv{border:1px solid rgba(212,175,55,.5);color:var(--ink)}
+footer{text-align:center;color:var(--mute);padding:26px 16px 36px;font-size:14px}
+footer a{color:var(--gold)}
 </style>
 </head>
 <body>
-<main>
-<h1>SGMIND</h1>
-<p>Memory games for classic card and domino games, and MyWaves, the offline silent disco.</p>
-<a href="ronda-mind/privacy/">Ronda Mind<small>Privacy policy · سياسة الخصوصية</small></a>
-<a href="domino-mind/privacy/">Domino Mind<small>Privacy policy · سياسة الخصوصية</small></a>
-<a href="mywaves/privacy/">MyWaves<small>Privacy policy · سياسة الخصوصية</small></a>
-</main>
+<header>
+  <h1>SGMIND</h1>
+  <p class="tag" data-t="tag"></p>
+  <nav class="lang">
+    <button data-l="ar">العربية</button><button data-l="en">English</button><button data-l="fr">Français</button><button data-l="es">Español</button>
+  </nav>
+</header>
+<main id="apps"></main>
+<footer><span data-t="contact"></span> <a href="mailto:sgmind027@gmail.com">sgmind027@gmail.com</a></footer>
+<script>
+// live:true بعد نشر كل تطبيق على Google Play، فيصبح الزر رابطاً للمتجر.
+const APPS=[
+ {id:'ronda-mind',pkg:'com.sgmind.rondamind',live:false,img:{ar:'ronda-mind/privacy/feature_ar.jpg',en:'ronda-mind/privacy/feature_en.jpg'},
+  name:{ar:'Ronda Mind – ذاكرة الروندا',en:'Ronda Mind',fr:'Ronda Mind',es:'Ronda Mind'},
+  d:{ar:'درّب ذاكرتك واربح الروندا مع العائلة والأصدقاء أو الحاسوب، عبر الإنترنت أو في غرفة.',
+     en:'Train your memory and win at Ronda with family, friends or the computer, online or in a room.',
+     fr:'Entraînez votre mémoire et gagnez à la Ronda en famille, entre amis ou contre l’ordinateur, en ligne ou en salon.',
+     es:'Entrena tu memoria y gana a la Ronda con familia, amigos o el ordenador, en línea o en una sala.'}},
+ {id:'domino-mind',pkg:'com.sgmind.dominomind',live:false,img:{ar:'domino-mind/privacy/feature_ar.jpg',en:'domino-mind/privacy/feature_en.jpg'},
+  name:{ar:'Domino Mind – ذاكرة الدومينو',en:'Domino Mind',fr:'Domino Mind',es:'Domino Mind'},
+  d:{ar:'درّب ذاكرتك على قطع الدومينو والعب مباراة مع العائلة والأصدقاء أو الهاتف.',
+     en:'Train your domino memory and play matches with friends, family or the phone.',
+     fr:'Entraînez votre mémoire des dominos et jouez des parties avec vos amis, votre famille ou le téléphone.',
+     es:'Entrena tu memoria del dominó y juega partidas con amigos, familia o el teléfono.'}},
+ {id:'mywaves',pkg:'com.sgmind.mywaves',live:false,img:{ar:'mywaves/privacy/feature_ar.jpg',en:'mywaves/privacy/feature_en.jpg',fr:'mywaves/privacy/feature_fr.jpg'},
+  name:{ar:'MyWaves – ديسكو صامت',en:'MyWaves',fr:'MyWaves',es:'MyWaves'},
+  d:{ar:'ديسكو صامت بلا إنترنت: موسيقى واحدة في سماعات الجميع، في نفس اللحظة.',
+     en:'The offline silent disco: the same music in everyone’s headphones, at the same moment.',
+     fr:'La silent disco hors ligne : la même musique dans tous les casques, au même instant.',
+     es:'La silent disco sin internet: la misma música en los auriculares de todos, al mismo tiempo.'}},
+ {id:'whatstoday',pkg:'',live:false,privacy:false,img:null,
+  name:{ar:'WhatsToDay',en:'WhatsToDay',fr:'WhatsToDay',es:'WhatsToDay'},
+  d:{ar:'نظّم مهامك اليومية والأسبوعية والشهرية والسنوية وغير المحددة، وأنجزها في وقتها.',
+     en:'Organise your daily, weekly, monthly, yearly and open-ended tasks, and get them done on time.',
+     fr:'Organisez vos tâches quotidiennes, hebdomadaires, mensuelles, annuelles et sans échéance, et accomplissez-les à temps.',
+     es:'Organiza tus tareas diarias, semanales, mensuales, anuales y sin fecha, y cúmplelas a tiempo.'}}
+];
+const T={
+ ar:{tag:'ألعاب للذاكرة مستوحاة من الألعاب الكلاسيكية، وتطبيقات للسهر مع الأصدقاء ولتنظيم يومك.',play:'حمّله من Google Play',soon:'قريباً على Google Play',priv:'سياسة الخصوصية',contact:'للتواصل:'},
+ en:{tag:'Memory games inspired by classic games, and apps for nights out with friends and for planning your day.',play:'Get it on Google Play',soon:'Coming soon to Google Play',priv:'Privacy policy',contact:'Contact:'},
+ fr:{tag:'Des jeux de mémoire inspirés des jeux classiques, et des applis pour les soirées entre amis et pour organiser vos journées.',play:'Disponible sur Google Play',soon:'Bientôt sur Google Play',priv:'Confidentialité',contact:'Contact :'},
+ es:{tag:'Juegos de memoria inspirados en juegos clásicos, y apps para salir con amigos y organizar tu día.',play:'Disponible en Google Play',soon:'Próximamente en Google Play',priv:'Privacidad',contact:'Contacto:'}
+};
+function show(l){
+ if(!T[l])l='en';
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
+ document.querySelectorAll('nav.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ const box=document.getElementById('apps');box.innerHTML='';
+ for(const a of APPS){
+  const name=a.name[l]||a.name.en;
+  const pic=a.img?`<img src="${a.img[l]||a.img.en}" alt="${name}" loading="lazy">`:`<div class="banner">${name}</div>`;
+  const play=a.live&&a.pkg
+   ?`<a class="play" href="https://play.google.com/store/apps/details?id=${a.pkg}&hl=${l}">${T[l].play}</a>`
+   :`<span class="soon">${T[l].soon}</span>`;
+  box.insertAdjacentHTML('beforeend',`<article class="app" id="${a.id}">${pic}<div class="body"><h2>${name}</h2><p>${a.d[l]}</p><div class="btns">${play}${a.privacy===false?'':`<a class="priv" href="${a.id}/privacy/">${T[l].priv}</a>`}</div></div></article>`);
+ }
+ try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('nav.lang button').forEach(b=>b.onclick=()=>show(b.dataset.l));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+show(saved||(navigator.language||'en').slice(0,2));
+</script>
 </body>
 </html>

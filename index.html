@@ -19,9 +19,10 @@ h1{color:var(--gold);letter-spacing:4px;margin:0;font-size:34px}
 nav.lang{display:flex;gap:6px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
 nav.lang button{background:none;border:1px solid rgba(212,175,55,.45);color:var(--ink);border-radius:20px;padding:5px 14px;cursor:pointer;font:inherit;font-size:14px}
 nav.lang button.on{background:var(--gold);color:#060f17;border-color:var(--gold)}
-main{max-width:1080px;margin:0 auto;padding:24px 18px 10px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+main{max-width:860px;margin:0 auto;padding:24px 18px 10px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .app{background:var(--card);border:1px solid rgba(212,175,55,.25);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .app img{width:100%;aspect-ratio:1024/500;object-fit:cover;display:block;background:#000}
+.banner{aspect-ratio:1024/500;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;letter-spacing:1px;background:radial-gradient(circle at 30% 30%,#2bb673,#0f5c45 70%)}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .app h2{margin:0;font-size:21px;color:#fff}
 .app p{margin:0;color:var(--mute);flex:1}
@@ -59,18 +60,24 @@ const APPS=[
      en:'Train your domino memory and play matches with friends, family or the phone.',
      fr:'Entraînez votre mémoire des dominos et jouez des parties avec vos amis, votre famille ou le téléphone.',
      es:'Entrena tu memoria del dominó y juega partidas con amigos, familia o el teléfono.'}},
- {id:'mywaves',pkg:'',live:false,img:{ar:'mywaves/privacy/feature_ar.jpg',en:'mywaves/privacy/feature_en.jpg',fr:'mywaves/privacy/feature_fr.jpg'},
+ {id:'mywaves',pkg:'com.sgmind.mywaves',live:false,img:{ar:'mywaves/privacy/feature_ar.jpg',en:'mywaves/privacy/feature_en.jpg',fr:'mywaves/privacy/feature_fr.jpg'},
   name:{ar:'MyWaves – ديسكو صامت',en:'MyWaves',fr:'MyWaves',es:'MyWaves'},
   d:{ar:'ديسكو صامت بلا إنترنت: موسيقى واحدة في سماعات الجميع، في نفس اللحظة.',
      en:'The offline silent disco: the same music in everyone’s headphones, at the same moment.',
      fr:'La silent disco hors ligne : la même musique dans tous les casques, au même instant.',
-     es:'La silent disco sin internet: la misma música en los auriculares de todos, al mismo tiempo.'}}
+     es:'La silent disco sin internet: la misma música en los auriculares de todos, al mismo tiempo.'}},
+ {id:'whatstoday',pkg:'',live:false,privacy:false,img:null,
+  name:{ar:'WhatsToDay',en:'WhatsToDay',fr:'WhatsToDay',es:'WhatsToDay'},
+  d:{ar:'نظّم مهامك اليومية والأسبوعية والشهرية والسنوية وغير المحددة، وأنجزها في وقتها.',
+     en:'Organise your daily, weekly, monthly, yearly and open-ended tasks, and get them done on time.',
+     fr:'Organisez vos tâches quotidiennes, hebdomadaires, mensuelles, annuelles et sans échéance, et accomplissez-les à temps.',
+     es:'Organiza tus tareas diarias, semanales, mensuales, anuales y sin fecha, y cúmplelas a tiempo.'}}
 ];
 const T={
- ar:{tag:'ألعاب للذاكرة مستوحاة من الألعاب الكلاسيكية، وتطبيقات للسهر مع الأصدقاء.',play:'حمّله من Google Play',soon:'قريباً على Google Play',priv:'سياسة الخصوصية',contact:'للتواصل:'},
- en:{tag:'Memory games inspired by classic games, and apps for nights out with friends.',play:'Get it on Google Play',soon:'Coming soon to Google Play',priv:'Privacy policy',contact:'Contact:'},
- fr:{tag:'Des jeux de mémoire inspirés des jeux classiques, et des applis pour les soirées entre amis.',play:'Disponible sur Google Play',soon:'Bientôt sur Google Play',priv:'Confidentialité',contact:'Contact :'},
- es:{tag:'Juegos de memoria inspirados en juegos clásicos, y apps para salir con amigos.',play:'Disponible en Google Play',soon:'Próximamente en Google Play',priv:'Privacidad',contact:'Contacto:'}
+ ar:{tag:'ألعاب للذاكرة مستوحاة من الألعاب الكلاسيكية، وتطبيقات للسهر مع الأصدقاء ولتنظيم يومك.',play:'حمّله من Google Play',soon:'قريباً على Google Play',priv:'سياسة الخصوصية',contact:'للتواصل:'},
+ en:{tag:'Memory games inspired by classic games, and apps for nights out with friends and for planning your day.',play:'Get it on Google Play',soon:'Coming soon to Google Play',priv:'Privacy policy',contact:'Contact:'},
+ fr:{tag:'Des jeux de mémoire inspirés des jeux classiques, et des applis pour les soirées entre amis et pour organiser vos journées.',play:'Disponible sur Google Play',soon:'Bientôt sur Google Play',priv:'Confidentialité',contact:'Contact :'},
+ es:{tag:'Juegos de memoria inspirados en juegos clásicos, y apps para salir con amigos y organizar tu día.',play:'Disponible en Google Play',soon:'Próximamente en Google Play',priv:'Privacidad',contact:'Contacto:'}
 };
 function show(l){
  if(!T[l])l='en';
@@ -79,11 +86,12 @@ function show(l){
  document.querySelectorAll('nav.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  const box=document.getElementById('apps');box.innerHTML='';
  for(const a of APPS){
-  const img=a.img[l]||a.img.en, name=a.name[l]||a.name.en;
+  const name=a.name[l]||a.name.en;
+  const pic=a.img?`<img src="${a.img[l]||a.img.en}" alt="${name}" loading="lazy">`:`<div class="banner">${name}</div>`;
   const play=a.live&&a.pkg
    ?`<a class="play" href="https://play.google.com/store/apps/details?id=${a.pkg}&hl=${l}">${T[l].play}</a>`
    :`<span class="soon">${T[l].soon}</span>`;
-  box.insertAdjacentHTML('beforeend',`<article class="app" id="${a.id}"><img src="${img}" alt="${name}" loading="lazy"><div class="body"><h2>${name}</h2><p>${a.d[l]}</p><div class="btns">${play}<a class="priv" href="${a.id}/privacy/">${T[l].priv}</a></div></div></article>`);
+  box.insertAdjacentHTML('beforeend',`<article class="app" id="${a.id}">${pic}<div class="body"><h2>${name}</h2><p>${a.d[l]}</p><div class="btns">${play}${a.privacy===false?'':`<a class="priv" href="${a.id}/privacy/">${T[l].priv}</a>`}</div></div></article>`);
  }
  try{localStorage.setItem('lang',l)}catch(e){}
 }

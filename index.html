@@ -6,7 +6,7 @@
 <title>sgmind – Apps · تطبيقات</title>
 <meta name="description" content="sgmind: Ronda Mind, Domino Mind, MyWaves, Mahatti. Memory games for classic card and domino games, and an offline silent disco.">
 <meta property="og:title" content="sgmind – Apps">
-<meta property="og:description" content="Ronda Mind · Domino Mind · MyWaves">
+<meta property="og:description" content="Ronda Mind · Domino Mind · MyWaves · Mahatti">
 <meta property="og:image" content="https://sgmind.github.io/domino-mind/privacy/feature_en.jpg">
 <meta property="og:url" content="https://sgmind.github.io/">
 <style>
@@ -66,7 +66,7 @@ const APPS=[
      en:'The offline silent disco: the same music in everyone’s headphones, at the same moment.',
      fr:'La silent disco hors ligne : la même musique dans tous les casques, au même instant.',
      es:'La silent disco sin internet: la misma música en los auriculares de todos, al mismo tiempo.'}},
- {id:'mahatti',pkg:'ma.mahatti.app',live:false,img:null,bg:'radial-gradient(circle at 30% 30%,#d4643f,#7d2e18 70%)',
+ {id:'mahatti',pkg:'ma.mahatti.app',live:false,img:{ar:'mahatti/privacy/feature_ar.jpg',en:'mahatti/privacy/feature_en.jpg',fr:'mahatti/privacy/feature_fr.jpg'},
   name:{ar:'محطتي · Mahatti',en:'Mahatti',fr:'Mahatti',es:'Mahatti'},
   d:{ar:'اعرف متى تصل حافلتك إلى محطتك، من بلاغات الركاب أنفسهم. بلا GPS وبلا حساب.',
      en:'Know when your city bus reaches your stop, from riders’ own reports. No GPS, no account.',
@@ -80,10 +80,10 @@ const APPS=[
      es:'Organiza tus tareas diarias, semanales, mensuales, anuales y sin fecha, y cúmplelas a tiempo.'}}
 ];
 const T={
- ar:{tag:'ألعاب للذاكرة مستوحاة من الألعاب الكلاسيكية، وتطبيقات للسهر مع الأصدقاء ولتنظيم يومك.',play:'حمّله من Google Play',soon:'قريباً على Google Play',priv:'سياسة الخصوصية',contact:'للتواصل:'},
- en:{tag:'Memory games inspired by classic games, and apps for nights out with friends and for planning your day.',play:'Get it on Google Play',soon:'Coming soon to Google Play',priv:'Privacy policy',contact:'Contact:'},
- fr:{tag:'Des jeux de mémoire inspirés des jeux classiques, et des applis pour les soirées entre amis et pour organiser vos journées.',play:'Disponible sur Google Play',soon:'Bientôt sur Google Play',priv:'Confidentialité',contact:'Contact :'},
- es:{tag:'Juegos de memoria inspirados en juegos clásicos, y apps para salir con amigos y organizar tu día.',play:'Disponible en Google Play',soon:'Próximamente en Google Play',priv:'Privacidad',contact:'Contacto:'}
+ ar:{tag:'ألعاب للذاكرة مستوحاة من الألعاب الكلاسيكية، وتطبيقات للسهر مع الأصدقاء، ولتنظيم يومك، ولمعرفة متى تصل حافلتك.',play:'حمّله من Google Play',soon:'قريباً على Google Play',priv:'سياسة الخصوصية',contact:'للتواصل:'},
+ en:{tag:'Memory games inspired by classic games, and apps for nights out with friends, for planning your day and for catching your bus.',play:'Get it on Google Play',soon:'Coming soon to Google Play',priv:'Privacy policy',contact:'Contact:'},
+ fr:{tag:'Des jeux de mémoire inspirés des jeux classiques, et des applis pour les soirées entre amis, pour organiser vos journées et pour ne pas rater votre bus.',play:'Disponible sur Google Play',soon:'Bientôt sur Google Play',priv:'Confidentialité',contact:'Contact :'},
+ es:{tag:'Juegos de memoria inspirados en juegos clásicos, y apps para salir con amigos, organizar tu día y no perder tu autobús.',play:'Disponible en Google Play',soon:'Próximamente en Google Play',priv:'Privacidad',contact:'Contacto:'}
 };
 function show(l){
  if(!T[l])l='en';

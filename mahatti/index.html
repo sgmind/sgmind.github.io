@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محطتي · Mahatti – متى تصل حافلتك؟</title>
+<meta name="description" content="محطتي: اعرف متى تصل حافلتك إلى محطتك، من بلاغات الركاب أنفسهم. Mahatti : sachez quand arrive votre bus.">
+<style>
+:root{--red:#B8492A;--green:#2F6B4F;--saffron:#F0A92B;--ink:#2a1a12;--paper:#FBF3EA;--muted:#6b5b52}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,var(--red),#7d2e18);color:#fff;text-align:center;padding:34px 20px 30px}
+.logo{font-size:40px;font-weight:800;margin:0}
+.tag{margin:4px 0 0;opacity:.92;font-size:18px}
+.stop{max-width:560px;margin:-18px auto 0;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 6px 20px rgba(0,0,0,.12);text-align:center}
+.stop .line{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:2px 14px}
+.stop .name{font-size:22px;font-weight:800;margin:8px 0 0}
+main{max-width:560px;margin:0 auto;padding:22px 20px 40px}
+.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.btn{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:800;text-decoration:none;margin:10px 0}
+.soon{background:#eadccd;color:var(--muted)}
+.fr{direction:ltr;text-align:left;color:var(--muted);border-top:1px solid #ead9c7;margin-top:26px;padding-top:12px;font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 30px}
+footer a{color:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <p class="logo">محطتي · Mahatti</p>
+  <p class="tag">اعرف متى تصل حافلتك، دون انتظار طويل في المحطة</p>
+</header>
+<div class="stop" id="stop" hidden>
+  <span class="line" id="line"></span>
+  <p class="name" id="name"></p>
+</div>
+<main>
+  <div class="step"><span class="n">1</span><div>اختر خطك ومحطتك، فيخبرك التطبيق متى تصل الحافلة القادمة، وهل هي متأخرة.</div></div>
+  <div class="step"><span class="n">2</span><div>حين تصل الحافلة، اضغط «ركبت». ضغطة واحدة تخبر كل من ينتظر بعدك.</div></div>
+  <div class="step"><span class="n">3</span><div>مجاني، بلا حساب، بلا GPS، بلا إعلانات.</div></div>
+  <span class="btn soon">قريبا على Google Play</span>
+  <div class="fr">
+    <b>Mahatti</b> : sachez quand arrive votre bus. Choisissez votre ligne et votre arrêt ; quand le bus arrive, touchez « Je suis monté » pour prévenir ceux qui attendent. Gratuit, sans compte, sans GPS, sans publicité. Bientôt sur Google Play.
+  </div>
+</main>
+<footer>
+  <a href="privacy/">سياسة الخصوصية · Confidentialité</a> · <a href="../">كل تطبيقات sgmind</a><br>
+  <a href="mailto:sgmind027@gmail.com">sgmind027@gmail.com</a>
+</footer>
+<script>
+// A QR sticker at a stop opens this page as ?l=<line>&n=<stop name>.
+// Shown as plain text only (never as HTML).
+(function () {
+  var q = new URLSearchParams(location.search);
+  var l = (q.get('l') || '').slice(0, 8), n = (q.get('n') || '').slice(0, 60);
+  if (!l && !n) return;
+  document.getElementById('line').textContent = l ? 'الخط ' + l + ' · Ligne ' + l : '';
+  document.getElementById('name').textContent = n;
+  document.getElementById('stop').hidden = false;
+})();
+</script>
+</body>
+</html>
